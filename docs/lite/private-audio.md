@@ -1,7 +1,8 @@
 # Private audio / third list — design note
 
-**Status: implemented in the working branch; image/device pass pending.** This is the private
-third-root design for the personal 512 MB Lite build. Encryption is explicitly out of scope.
+**Status: implemented and included in `MINIV966`; the device pass is pending.** This is the
+private third-root design for the personal 512 MB Lite build. Encryption is explicitly out of
+scope.
 
 ## Goal
 
@@ -33,8 +34,8 @@ library without changing the normal data format.
 
 ```text
 /.private/                 private audio, managed from a computer
-/.echo/private.db          private index (proposed)
-/.echo/private_resume.bin  private queue/position (proposed)
+/.echo/private.db          private index
+/.echo/private_resume.bin  private queue/position
 ```
 
 The normal library stays at `/.echo/library.db`; the private index is a separate small library.
@@ -48,11 +49,12 @@ index.
   that presents `/.private` as `/` to the scanner.
 - Titles use the tag title when present, otherwise the file stem. The private list is sorted by
   title and supports A-Z, like a normal list.
-- The proposed cap is **2,048 tracks**. The library format's hard ceiling is 65,535 tracks
-  (16-bit track indices, with `0xFFFF` reserved as `LIBRARY_NONE`), but 2,048 is enough for
-  recordings and keeps the scan, index, A-Z and list UI comfortable. The cap can be raised later.
-- Reserve about **2 MB** for `private.db`; 2,048 tracks with paths and titles fit comfortably.
-  If the cap is raised toward the hard ceiling, the reservation must grow.
+- The current list cap is **512 tracks** because the private list reuses the Lite
+  `TrackListScreen` and explicit queue. The library format's hard ceiling is 65,535 tracks
+  (16-bit track indices, with `0xFFFF` reserved as `LIBRARY_NONE`). Raising the list cap needs a
+  BrowseScreen source query so rows are not held in the 512-entry explicit queue.
+- Reserve **2 MB** for `private.db`. That covers the current 512-track list with room for the
+  index to grow if the list implementation changes.
 - Empty playlists, unsupported files, missing folders and a corrupt/private index are non-fatal:
   show an empty list or a toast; the normal library continues to work.
 
@@ -70,7 +72,7 @@ reused for the private folder without duplicating the whole library scanner:
   overlay.
 - Build on the normal Rescan and after USB writes, and build on first entry if the private index
   is missing. If the private folder is removed, delete/ignore the index and hide the entry.
-- The private scan is small (target 2,048 tracks), so its time is bounded. Show the normal
+- The private scan is bounded by the index reservation, so its time is bounded. Show the normal
   rescan/private progress state rather than starting it silently in the background.
 
 The rescan overlay was the size limit. With the private scan root and the second output, the
@@ -146,11 +148,12 @@ or reads the private index can see the content.
 
 ## RAM and code
 
-The working implementation measures about 138.8 KB of code (18.5 KB free), 349.4 KB loaded
-(88.2 KB free), and 210.6 KB of `.bss`; the rescan overlay has 688 bytes free. A second
+The working implementation measures about 139.9 KB of code (17.4 KB free), 350.5 KB loaded
+(87.1 KB free), and 210.6 KB of `.bss`; the rescan overlay has 688 bytes free. A second
 `LibraryStore` plus its block cache is about 2.5–3 KB of static RAM, and the private player
-switch adds the private resume/up-next paths and state. The normal library and resident tables
-are unchanged.
+switch adds the private resume/up-next paths and state. The normal library is unchanged.
+Resident tables have 1,676 bytes free after the Lite build stops linking the Now Playing faces
+and moves the Settings tables into code.
 
 ## Test plan
 

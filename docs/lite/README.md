@@ -147,9 +147,12 @@ not device photos; see [design.md](design.md) for tokens and geometry.
   rescan to pick up the new order.
 - **Space work:** the Lite build drops the unused cover cache (about 67 KB of static RAM), so
   song Favorites can hold 512 tracks. Lite app static RAM is 74,830 / 131,072 bytes (56,242
-  free); the loaded total has about 88 KB free. Lite icon masks
-  moved to the glyph face; Lite theme-store/assets removed. Resident tables still have only
-  196 bytes free, so keep new table data small.
+  free); the loaded total has about 87 KB free. Lite icon masks
+  moved to the glyph face; Lite theme-store/assets removed. The Settings option tables moved
+  from the resident window into code, raising resident headroom from 196 to 1,676 bytes. Lite
+  no longer links the Now Playing faces library, so its window has 13,808 bytes free and theme
+  scenes have 6,164 bytes of room. The image file stays 5,242,884 bytes because the updater
+  slot is fixed.
 - **Review fixes:** Settings categories remember their row; Date/Time preserves an unsaved edit
   across the Now Playing overlay; 90/120-minute sleep countdown formats correctly; dark-mode row
   separators follow the theme; portrait All Songs shows nine rows; list subpages stay below the
@@ -185,7 +188,7 @@ python3 tools/lite_ram_audit.py \
   --budget-bytes 131072
 ```
 
-Current result: **69,586 / 131,072 bytes (61,486 free)**. The older `target_audit` compiles the
+Current result: **74,830 / 131,072 bytes (56,242 free)**. The older `target_audit` compiles the
 non-Lite source set, so it is not a substitute for this Lite-specific number.
 
 ## Install and recovery

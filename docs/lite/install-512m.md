@@ -21,7 +21,7 @@ The 512 MB updater scans the card root for:
 It does **not** scan `HIFIEC90.IMG`. Copy the build to the card root and rename it, for example:
 
 ```text
-build/release-lite/HIFIEC90.IMG  ->  /MINIV965.IMG
+build/release-lite/HIFIEC90.IMG  ->  /MINIV966.IMG
 ```
 
 Then use the player's updater.
@@ -36,9 +36,15 @@ cmake --build --preset release-lite
 ## Current build
 
 ```text
-image:  MINIV965.IMG
-sha256: e15c221aca1ca257a9c35e22fe4bff0e82aa98d1d1c76ab3a9788e97c64967b2
+image:  MINIV966.IMG
+sha256: 2b6267b8a11317d100ad7f216370762621d00f43e810972cef795dddbce13c3b
 ```
+
+`MINIV966` is a build-layout pass. The Settings option tables move from the resident window into
+the code window, and the Lite build no longer links the Now Playing faces library. Resident
+tables now have 1,676 bytes free (was 196), the face window has 13,808 bytes free, and theme-scene
+room is 6,164 bytes (was 20). The image file stays 5,242,884 bytes because the updater slot is
+fixed; this is RAM/window headroom, not card space.
 
 `MINIV965` adds the optional private third root. Audio copied to `/.private/` is scanned into
 `/.echo/private.db`; the normal library skips the hidden folder. The root appears only when the
@@ -180,6 +186,7 @@ The incremental images for this pass are:
 | `MINIV963` | volume shown only by the yellow progress bar | `6a6cdbaa2e7d24c2affaa698a97867c45ca8fcfbeb4fa9f33609b60672b70e9b` |
 | `MINIV964` | 85 one-decibel volume steps, default 30, old volume settings migrated | `a2db54c2c8cf1b3dcf945cd1f0975c2d4c9e126d313436a4b02cdd2027175270` |
 | `MINIV965` | optional private third root, device-scanned `/.private`, 512-track cap | `e15c221aca1ca257a9c35e22fe4bff0e82aa98d1d1c76ab3a9788e97c64967b2` |
+| `MINIV966` | Settings tables out of resident, Lite drops Now Playing faces | `2b6267b8a11317d100ad7f216370762621d00f43e810972cef795dddbce13c3b` |
 
 The 8 GB model is not supported.
 
@@ -191,8 +198,9 @@ The 8 GB model is not supported.
 - Lite app static RAM: 74,830 / 131,072 bytes (56,242 free), via
   `tools/lite_ram_audit.py` and the `release-lite` compile commands.
 - `release-lite` build and updater check valid.
-- Headroom: code 138,780 / 157,292 bytes (18,512 free); loaded total 349,388 / 437,600 bytes
-  (88,212 free); resident tables 18,236 / 18,432 (196 free); rescan overlay 85,328 / 86,016
+- Headroom: code 139,880 / 157,292 bytes (17,412 free); loaded total 350,488 / 437,600 bytes
+  (87,112 free); resident tables 16,756 / 18,432 (1,676 free); face window 16 / 13,824
+  (13,808 free); theme-scene room 6,144 / 12,308 (6,164 free); rescan overlay 85,328 / 86,016
   (688 free).
 - Still pending: the final 512 MB device pass over sorting, boot, dots, headers, navigation,
   local motion, the bouncing ball, the 4.4 mm and Bluetooth volume curves, the private third
