@@ -239,7 +239,7 @@ Two implementation shapes were considered:
    index from `/.private/`, for example `/.echo/private.db`, and the private list uses its own
    `LibraryStore`, track list, queue and resume file. The normal library and Favorites never see
    the private tracks. The device index reuses the existing rescan overlay with a private scan
-   root and a second output; the release build still reports 688 bytes free in that overlay. A
+   root and a second output; the release build still reports 540 bytes free in that overlay. A
    second `LibraryStore` and cache cost roughly 2.5–3 KB of static RAM.
 2. **A private section in the normal library.** One player and queue are simpler at runtime, but
    the library format and both indexers need a new section, and every normal query must exclude
@@ -258,7 +258,7 @@ This is **UI isolation, not encryption**: the files and the private index are st
 USB.
 
 **Assessment:** implemented in the working branch for the third-root/no-lock design. Device scan
-reuses the rescan overlay (688 bytes free); the remaining open item is raising the 512-track
+reuses the rescan overlay (540 bytes free); the remaining open item is raising the 512-track
 private list to a BrowseScreen source query if needed.
 
 ### Secret entry and encryption

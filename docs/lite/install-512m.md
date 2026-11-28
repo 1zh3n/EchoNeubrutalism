@@ -21,7 +21,7 @@ The 512 MB updater scans the card root for:
 It does **not** scan `HIFIEC90.IMG`. Copy the build to the card root and rename it, for example:
 
 ```text
-build/release-lite/HIFIEC90.IMG  ->  /MINIV966.IMG
+build/release-lite/HIFIEC90.IMG  ->  /MINIV967.IMG
 ```
 
 Then use the player's updater.
@@ -36,9 +36,14 @@ cmake --build --preset release-lite
 ## Current build
 
 ```text
-image:  MINIV966.IMG
-sha256: 2b6267b8a11317d100ad7f216370762621d00f43e810972cef795dddbce13c3b
+image:  MINIV967.IMG
+sha256: 619aa676d9455148cff0ac0f95faba8bd85bb6cc900657d6b2f386dc29cb399c
 ```
+
+`MINIV967` fixes the private scan root. The private pass previously ignored its root in the rescan
+overlay, so it scanned the whole card into `private.db`; on a large library that failed and left
+no Private root. The pass now starts at `/.private/` and indexes only those files. The rescan
+overlay has 540 bytes free.
 
 `MINIV966` is a build-layout pass. The Settings option tables move from the resident window into
 the code window, and the Lite build no longer links the Now Playing faces library. Resident
@@ -187,6 +192,7 @@ The incremental images for this pass are:
 | `MINIV964` | 85 one-decibel volume steps, default 30, old volume settings migrated | `a2db54c2c8cf1b3dcf945cd1f0975c2d4c9e126d313436a4b02cdd2027175270` |
 | `MINIV965` | optional private third root, device-scanned `/.private`, 512-track cap | `e15c221aca1ca257a9c35e22fe4bff0e82aa98d1d1c76ab3a9788e97c64967b2` |
 | `MINIV966` | Settings tables out of resident, Lite drops Now Playing faces | `2b6267b8a11317d100ad7f216370762621d00f43e810972cef795dddbce13c3b` |
+| `MINIV967` | private scan starts at `/.private/`, not the whole card | `619aa676d9455148cff0ac0f95faba8bd85bb6cc900657d6b2f386dc29cb399c` |
 
 The 8 GB model is not supported.
 
@@ -200,8 +206,8 @@ The 8 GB model is not supported.
 - `release-lite` build and updater check valid.
 - Headroom: code 139,880 / 157,292 bytes (17,412 free); loaded total 350,488 / 437,600 bytes
   (87,112 free); resident tables 16,756 / 18,432 (1,676 free); face window 16 / 13,824
-  (13,808 free); theme-scene room 6,144 / 12,308 (6,164 free); rescan overlay 85,328 / 86,016
-  (688 free).
+  (13,808 free); theme-scene room 6,144 / 12,308 (6,164 free); rescan overlay 85,476 / 86,016
+  (540 free).
 - Still pending: the final 512 MB device pass over sorting, boot, dots, headers, navigation,
   local motion, the bouncing ball, the 4.4 mm and Bluetooth volume curves, the private third
   root, root switching, Settings cards, favorites and portrait-flipped.

@@ -1,6 +1,6 @@
 # Private audio / third list — design note
 
-**Status: implemented and included in `MINIV966`; the device pass is pending.** This is the
+**Status: implemented and included in `MINIV967`; the device pass is pending.** This is the
 private third-root design for the personal 512 MB Lite build. Encryption is explicitly out of
 scope.
 
@@ -76,8 +76,10 @@ reused for the private folder without duplicating the whole library scanner:
   rescan/private progress state rather than starting it silently in the background.
 
 The rescan overlay was the size limit. With the private scan root and the second output, the
-current Lite release build still reports **688 bytes free** in the rescan overlay. The app-side
-second-scan orchestration fits in the normal code window.
+current Lite release build reports **540 bytes free** in the rescan overlay. The app-side
+second-scan orchestration fits in the normal code window. The private pass must pass its root to
+the overlay scanner; if the overlay ignores the root it scans the whole card and the private index
+fails on a large library.
 
 A PC-built private index remains a fallback if later changes need more overlay room: index
 `/.private` to `/.echo/private.db` while connected, and let the device only read it. That is lower
@@ -149,7 +151,7 @@ or reads the private index can see the content.
 ## RAM and code
 
 The working implementation measures about 139.9 KB of code (17.4 KB free), 350.5 KB loaded
-(87.1 KB free), and 210.6 KB of `.bss`; the rescan overlay has 688 bytes free. A second
+(87.1 KB free), and 210.6 KB of `.bss`; the rescan overlay has 540 bytes free. A second
 `LibraryStore` plus its block cache is about 2.5–3 KB of static RAM, and the private player
 switch adds the private resume/up-next paths and state. The normal library is unchanged.
 Resident tables have 1,676 bytes free after the Lite build stops linking the Now Playing faces
