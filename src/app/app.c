@@ -218,14 +218,11 @@ static AppState app;
 static void draw_lite_status_meter(Canvas *canvas, const Screen *screen);
 #endif
 
-static const FadeTiming SPLASH_TIMING = {
-    .fade_ms = 300,
 #ifdef ECHO_LITE
-    .hold_ms = 900,
+static const FadeTiming SPLASH_TIMING = {.fade_ms = 300, .hold_ms = 900, .rising = true};
 #else
-    .hold_ms = 200,
+static const FadeTiming SPLASH_TIMING = {.fade_ms = 300, .hold_ms = 200, .rising = true};
 #endif
-    .rising = true};
 static const uint32_t SCREEN_ON_CLOCK_MHZ = 200;
 static const uint32_t IDLE_CLOCK_MHZ = 96;
 static const FadeTiming GOODBYE_TIMING = {.fade_ms = 600, .hold_ms = 400, .rising = false};
@@ -640,9 +637,8 @@ static bool open_overlay(Screen *target, bool replace_overlays, uint32_t now_ms)
 {
     Screen *leaving = top_screen();
     int depth_before = screen_stack_depth(&app.stack);
-    bool shown = replace_overlays
-                     ? screen_stack_show_replacing_overlays(&app.stack, target, now_ms)
-                     : screen_stack_show(&app.stack, target, now_ms);
+    bool shown = replace_overlays ? screen_stack_show_replacing_overlays(&app.stack, target, now_ms)
+                                  : screen_stack_show(&app.stack, target, now_ms);
     if (!shown) {
         return false;
     }
@@ -728,8 +724,7 @@ static void toggle_lite_root(uint32_t now_ms)
 static void dispatch_to_screen(KeyEvent event, uint32_t now_ms)
 {
     Screen *screen = top_screen();
-    if (app.stack.depth == 1 && event.key == KEY_BACK &&
-        event.gesture == KEY_GESTURE_PRESS) {
+    if (app.stack.depth == 1 && event.key == KEY_BACK && event.gesture == KEY_GESTURE_PRESS) {
         toggle_lite_root(now_ms);
         return;
     }
@@ -813,8 +808,7 @@ static void show_now_playing(uint32_t now_ms)
 {
 #ifdef ECHO_LITE
     if (may_show_now_playing() &&
-        screen_stack_show_replacing_overlays(&app.stack, &app.screens.now_playing.screen,
-                                             now_ms)) {
+        screen_stack_show_replacing_overlays(&app.stack, &app.screens.now_playing.screen, now_ms)) {
         use_screen_key_behaviors();
     }
 #else
@@ -920,8 +914,7 @@ static void update_power(uint32_t now_ms)
     }
     if (app.power.sleep_pending) {
         bool ended = status.state != PLAYER_PLAYING || !status.has_track ||
-                     status.track != app.sleep_track ||
-                     status.end_count != app.sleep_end_count;
+                     status.track != app.sleep_track || status.end_count != app.sleep_end_count;
         if (ended) {
             power_policy_cancel_sleep_timer(&app.power);
             shut_down(GOODBYE_TEXT, false);

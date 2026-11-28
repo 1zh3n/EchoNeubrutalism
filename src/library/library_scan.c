@@ -489,8 +489,7 @@ static bool split_memory(ScanState **state, const ScanJob *job)
 {
     uint32_t reserved = (job->pinyin_size + ALIGNMENT - 1) & ~(uint32_t)(ALIGNMENT - 1);
     if (job->pinyin_size > 0) {
-        reserved += (uint32_t)((sizeof(PinyinTable) + ALIGNMENT - 1) &
-                               ~(size_t)(ALIGNMENT - 1));
+        reserved += (uint32_t)((sizeof(PinyinTable) + ALIGNMENT - 1) & ~(size_t)(ALIGNMENT - 1));
     }
     if (reserved > job->size) {
         return false;

@@ -170,14 +170,15 @@ static MenuItem music_item(AppScreens *screens, const LibraryStore *store, int i
         .shelf = SPOKEN_NONE,
         .present = true,
     };
-    return (MenuItem){.label = i18n_text(entry->label),
-                      .select = open_browse,
-                      .context = &screens->browse_entries[index],
-                      .value = NULL,
-                      .opens = true,
+    return (MenuItem){
+        .label = i18n_text(entry->label),
+        .select = open_browse,
+        .context = &screens->browse_entries[index],
+        .value = NULL,
+        .opens = true,
 #ifdef ECHO_LITE
-                      .shown = music_entry_shown,
-                      .shown_context = (void *)(uintptr_t)index,
+        .shown = music_entry_shown,
+        .shown_context = (void *)(uintptr_t)index,
 #endif
     };
 }
@@ -368,12 +369,13 @@ ECHO_STARTUP_CODE Screen *app_screens_init(AppScreens *screens, AppScreensContex
         .title = i18n_text(card ? STR_MENU_NO_LIBRARY : STR_MENU_NO_CARD),
         .message = i18n_text(card ? STR_MENU_NO_LIBRARY_HINT : STR_MENU_NO_CARD_HINT),
         .theme = theme};
-    UpNextConfig up_next = {.library = &context.store->library,
-                            .theme = theme,
-                            .player = context.player,
+    UpNextConfig up_next = {
+        .library = &context.store->library,
+        .theme = theme,
+        .player = context.player,
 #ifdef ECHO_LITE
-                            .song_actions = browse_pool_song_actions,
-                            .song_actions_context = &screens->browse,
+        .song_actions = browse_pool_song_actions,
+        .song_actions_context = &screens->browse,
 #endif
     };
     NowPlayingConfig now_playing = {.player = context.player,
@@ -404,8 +406,8 @@ ECHO_STARTUP_CODE Screen *app_screens_init(AppScreens *screens, AppScreensContex
         .player = context.player,
         .now_playing = &screens->now_playing.screen,
         .theme = theme,
-        .source = favorite_track_source(&screens->favorite_source, context.favorites,
-                                        context.toast),
+        .source =
+            favorite_track_source(&screens->favorite_source, context.favorites, context.toast),
         .title = STR_MENU_FAVORITES,
         .empty_message = STR_MENU_NO_SONG_FAVORITES,
     };

@@ -15,13 +15,19 @@ enum {
     MILLISECONDS_PER_MINUTE = 60000
 };
 
-#ifndef ECHO_LITE
-ECHO_RESIDENT static const StringId SHUFFLE_OPTIONS[SHUFFLE_MODE_COUNT] = {
-    STR_OFF, STR_SETTINGS_SONGS, STR_MENU_ALBUMS};
-ECHO_RESIDENT static const StringId REPEAT_OPTIONS[REPEAT_MODE_COUNT] = {STR_OFF, STR_SETTINGS_ONE,
-                                                                         STR_SETTINGS_ALL};
+#ifdef ECHO_LITE
+#define SETTINGS_TABLE
+#else
+#define SETTINGS_TABLE ECHO_RESIDENT
 #endif
-ECHO_RESIDENT static const StringId SLEEP_OPTIONS[SLEEP_TIMER_OPTION_COUNT] = {
+
+#ifndef ECHO_LITE
+SETTINGS_TABLE static const StringId SHUFFLE_OPTIONS[SHUFFLE_MODE_COUNT] = {
+    STR_OFF, STR_SETTINGS_SONGS, STR_MENU_ALBUMS};
+SETTINGS_TABLE static const StringId REPEAT_OPTIONS[REPEAT_MODE_COUNT] = {STR_OFF, STR_SETTINGS_ONE,
+                                                                          STR_SETTINGS_ALL};
+#endif
+SETTINGS_TABLE static const StringId SLEEP_OPTIONS[SLEEP_TIMER_OPTION_COUNT] = {
     STR_OFF,
     STR_SETTINGS_MINUTES_15,
     STR_SETTINGS_MINUTES_30,
@@ -29,78 +35,79 @@ ECHO_RESIDENT static const StringId SLEEP_OPTIONS[SLEEP_TIMER_OPTION_COUNT] = {
     STR_SETTINGS_MINUTES_60,
     STR_SETTINGS_MINUTES_90,
     STR_SETTINGS_MINUTES_120};
-ECHO_RESIDENT static const StringId SLEEP_MESSAGES[SLEEP_TIMER_OPTION_COUNT] = {
+SETTINGS_TABLE static const StringId SLEEP_MESSAGES[SLEEP_TIMER_OPTION_COUNT] = {
     STR_SETTINGS_SLEEP_OFF,   STR_SETTINGS_SLEEP_IN_15, STR_SETTINGS_SLEEP_IN_30,
     STR_SETTINGS_SLEEP_IN_45, STR_SETTINGS_SLEEP_IN_60, STR_SETTINGS_SLEEP_IN_90,
     STR_SETTINGS_SLEEP_IN_120};
-ECHO_RESIDENT static const StringId AUTO_OFF_OPTIONS[AUTO_OFF_OPTION_COUNT] = {
+SETTINGS_TABLE static const StringId AUTO_OFF_OPTIONS[AUTO_OFF_OPTION_COUNT] = {
     STR_OFF, STR_SETTINGS_MINUTES_1, STR_SETTINGS_MINUTES_5, STR_SETTINGS_MINUTES_10};
-ECHO_RESIDENT static const StringId TIMEOUT_OPTIONS[SCREEN_TIMEOUT_OPTION_COUNT] = {
+SETTINGS_TABLE static const StringId TIMEOUT_OPTIONS[SCREEN_TIMEOUT_OPTION_COUNT] = {
     STR_SETTINGS_SECONDS_10, STR_SETTINGS_SECONDS_20, STR_SETTINGS_SECONDS_30,
     STR_SETTINGS_MINUTES_1,  STR_SETTINGS_MINUTES_2,  STR_SETTINGS_MINUTES_5,
     STR_SETTINGS_NEVER};
-ECHO_RESIDENT static const char *const BRIGHTNESS_OPTIONS[BRIGHTNESS_LEVEL_COUNT] = {
+SETTINGS_TABLE static const char *const BRIGHTNESS_OPTIONS[BRIGHTNESS_LEVEL_COUNT] = {
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"};
 #ifdef ECHO_LITE
-ECHO_RESIDENT static const StringId LITE_ORIENTATION_OPTIONS[ORIENTATION_COUNT] = {
+SETTINGS_TABLE static const StringId LITE_ORIENTATION_OPTIONS[ORIENTATION_COUNT] = {
     STR_SETTINGS_LANDSCAPE, STR_SETTINGS_PORTRAIT, STR_SETTINGS_PORTRAIT_FLIPPED};
 #else
-ECHO_RESIDENT static const StringId ORIENTATION_OPTIONS[ORIENTATION_COUNT] = {
+SETTINGS_TABLE static const StringId ORIENTATION_OPTIONS[ORIENTATION_COUNT] = {
     STR_SETTINGS_LANDSCAPE, STR_SETTINGS_PORTRAIT, STR_SETTINGS_PORTRAIT_FLIPPED};
 #endif
-ECHO_RESIDENT static const StringId GAIN_OPTIONS[GAIN_LEVEL_COUNT] = {STR_SETTINGS_LOW,
-                                                                      STR_SETTINGS_HIGH};
-ECHO_RESIDENT static const char *const FILTER_OPTIONS[DAC_FILTER_COUNT] = {"1", "2", "3", "4", "5"};
-ECHO_RESIDENT static const char *const BALANCE_OPTIONS[SETTINGS_BALANCE_STEPS] = {
+SETTINGS_TABLE static const StringId GAIN_OPTIONS[GAIN_LEVEL_COUNT] = {STR_SETTINGS_LOW,
+                                                                       STR_SETTINGS_HIGH};
+SETTINGS_TABLE static const char *const FILTER_OPTIONS[DAC_FILTER_COUNT] = {"1", "2", "3", "4",
+                                                                            "5"};
+SETTINGS_TABLE static const char *const BALANCE_OPTIONS[SETTINGS_BALANCE_STEPS] = {
     "L12", "L11", "L10", "L9", "L8", "L7", "L6", "L5", "L4", "L3",  "L2",  "L1", "0",
     "R1",  "R2",  "R3",  "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"};
-ECHO_RESIDENT static const StringId OUTPUT_OPTIONS[OUTPUT_JACK_COUNT] = {
+SETTINGS_TABLE static const StringId OUTPUT_OPTIONS[OUTPUT_JACK_COUNT] = {
     STR_SETTINGS_AUTO, STR_SETTINGS_JACK_35, STR_SETTINGS_JACK_44};
-ECHO_RESIDENT static const StringId OUTPUT_MESSAGES[OUTPUT_JACK_COUNT] = {
+SETTINGS_TABLE static const StringId OUTPUT_MESSAGES[OUTPUT_JACK_COUNT] = {
     STR_SETTINGS_OUTPUT_FOLLOWS, STR_SETTINGS_OUTPUT_USING_35, STR_SETTINGS_OUTPUT_USING_44};
 #ifndef ECHO_LITE
-ECHO_RESIDENT static const StringId START_OPTIONS[START_SCREEN_COUNT] = {
+SETTINGS_TABLE static const StringId START_OPTIONS[START_SCREEN_COUNT] = {
     STR_SETTINGS_MAIN_MENU, STR_MENU_NOW_PLAYING, STR_MENU_ALBUMS,     STR_MENU_ARTISTS,
     STR_MENU_FAVORITES,     STR_MENU_PLAYLISTS,   STR_MENU_COVER_FLOW, STR_MENU_ALBUM_ARTISTS,
     STR_MENU_GENRES,        STR_MENU_FOLDERS,     STR_MENU_ALL_SONGS};
 #endif
-ECHO_RESIDENT static const StringId LANGUAGE_OPTIONS[LANGUAGE_COUNT] = {
+SETTINGS_TABLE static const StringId LANGUAGE_OPTIONS[LANGUAGE_COUNT] = {
     STR_LANGUAGE_EN, STR_LANGUAGE_ZH, STR_LANGUAGE_JA, STR_LANGUAGE_KO, STR_LANGUAGE_DE,
     STR_LANGUAGE_FR, STR_LANGUAGE_ES, STR_LANGUAGE_IT, STR_LANGUAGE_PT, STR_LANGUAGE_NL,
     STR_LANGUAGE_SV, STR_LANGUAGE_DA, STR_LANGUAGE_NO, STR_LANGUAGE_FI, STR_LANGUAGE_RU,
     STR_LANGUAGE_UK, STR_LANGUAGE_PL, STR_LANGUAGE_ID};
-ECHO_RESIDENT static const StringId SHOWN_OPTIONS[2] = {STR_ON, STR_OFF};
-ECHO_RESIDENT static const StringId SWITCH_OPTIONS[2] = {STR_OFF, STR_ON};
-ECHO_RESIDENT static const StringId ROCKER_OPTIONS[ROCKER_MODE_COUNT] = {
+SETTINGS_TABLE static const StringId SHOWN_OPTIONS[2] = {STR_ON, STR_OFF};
+SETTINGS_TABLE static const StringId SWITCH_OPTIONS[2] = {STR_OFF, STR_ON};
+SETTINGS_TABLE static const StringId ROCKER_OPTIONS[ROCKER_MODE_COUNT] = {
     STR_SETTINGS_ROCKER_VOLUME_SKIP, STR_SETTINGS_ROCKER_SKIP_VOLUME,
     STR_SETTINGS_ROCKER_VOLUME_SEEK};
-ECHO_RESIDENT static const StringId MENU_KEY_OPTIONS[2] = {STR_MENU_UP_NEXT,
-                                                           STR_SETTINGS_NEXT_TRACK};
+SETTINGS_TABLE static const StringId MENU_KEY_OPTIONS[2] = {STR_MENU_UP_NEXT,
+                                                            STR_SETTINGS_NEXT_TRACK};
 #ifndef ECHO_LITE
-ECHO_RESIDENT static const StringId ACCENT_OPTIONS[ACCENT_COUNT] = {
+SETTINGS_TABLE static const StringId ACCENT_OPTIONS[ACCENT_COUNT] = {
     STR_SETTINGS_COLOR_BLUE,  STR_SETTINGS_COLOR_RED,     STR_SETTINGS_COLOR_ORANGE,
     STR_SETTINGS_COLOR_GREEN, STR_SETTINGS_COLOR_TEAL,    STR_SETTINGS_COLOR_PURPLE,
     STR_SETTINGS_COLOR_PINK,  STR_SETTINGS_COLOR_GRAPHITE};
-ECHO_RESIDENT static const StringId HIGHLIGHT_OPTIONS[2] = {STR_SETTINGS_GRADIENT,
-                                                            STR_SETTINGS_FLAT};
-ECHO_RESIDENT static const StringId COVER_ORDER_OPTIONS[2] = {STR_SETTINGS_BY_ALBUM_ARTIST,
-                                                              STR_SETTINGS_BY_ALBUM_TITLE};
-ECHO_RESIDENT static const StringId ARTIST_VIEW_OPTIONS[2] = {STR_SETTINGS_LIST,
-                                                              STR_MENU_COVER_FLOW};
+SETTINGS_TABLE static const StringId HIGHLIGHT_OPTIONS[2] = {STR_SETTINGS_GRADIENT,
+                                                             STR_SETTINGS_FLAT};
+SETTINGS_TABLE static const StringId COVER_ORDER_OPTIONS[2] = {STR_SETTINGS_BY_ALBUM_ARTIST,
+                                                               STR_SETTINGS_BY_ALBUM_TITLE};
+SETTINGS_TABLE static const StringId ARTIST_VIEW_OPTIONS[2] = {STR_SETTINGS_LIST,
+                                                               STR_MENU_COVER_FLOW};
 #endif
-ECHO_RESIDENT static const StringId BLUETOOTH_LEVEL_OPTIONS[2] = {STR_SETTINGS_STANDARD,
-                                                                  STR_SETTINGS_LOUDER};
+SETTINGS_TABLE static const StringId BLUETOOTH_LEVEL_OPTIONS[2] = {STR_SETTINGS_STANDARD,
+                                                                   STR_SETTINGS_LOUDER};
 #ifndef ECHO_LITE
-ECHO_RESIDENT static const StringId COVER_COUNT_OPTIONS[2] = {STR_SETTINGS_FIVE_COVERS,
-                                                              STR_SETTINGS_THREE_COVERS};
+SETTINGS_TABLE static const StringId COVER_COUNT_OPTIONS[2] = {STR_SETTINGS_FIVE_COVERS,
+                                                               STR_SETTINGS_THREE_COVERS};
 #endif
-ECHO_RESIDENT static const StringId ANIMATION_OPTIONS[ANIMATION_SPEED_COUNT] = {
+SETTINGS_TABLE static const StringId ANIMATION_OPTIONS[ANIMATION_SPEED_COUNT] = {
     STR_SETTINGS_NORMAL, STR_SETTINGS_SLOWER, STR_SETTINGS_FASTER};
 #ifdef ECHO_LITE
-ECHO_RESIDENT static const StringId LITE_THEME_OPTIONS[2] = {
-    STR_SETTINGS_LIGHT, STR_SETTINGS_DARK};
+SETTINGS_TABLE static const StringId LITE_THEME_OPTIONS[2] = {STR_SETTINGS_LIGHT,
+                                                              STR_SETTINGS_DARK};
 #else
-ECHO_RESIDENT static const StringId THEME_OPTIONS[THEME_COUNT] = {
+SETTINGS_TABLE static const StringId THEME_OPTIONS[THEME_COUNT] = {
     STR_SETTINGS_DARK,     STR_SETTINGS_LIGHT,     STR_SETTINGS_FJORD,
     STR_SETTINGS_DUSK,     STR_SETTINGS_NEON,      STR_SETTINGS_PHOSPHOR,
     STR_SETTINGS_PAPER,    STR_SETTINGS_OLIVE,     STR_SETTINGS_HIGH_CONTRAST,
@@ -108,14 +115,14 @@ ECHO_RESIDENT static const StringId THEME_OPTIONS[THEME_COUNT] = {
     STR_SETTINGS_LCD_DECK};
 #endif
 #ifndef ECHO_LITE
-ECHO_RESIDENT static const StringId STATUS_BAR_OPTIONS[2] = {STR_SETTINGS_STANDARD,
-                                                             STR_SETTINGS_LARGE};
+SETTINGS_TABLE static const StringId STATUS_BAR_OPTIONS[2] = {STR_SETTINGS_STANDARD,
+                                                              STR_SETTINGS_LARGE};
 #endif
-ECHO_RESIDENT static const StringId POWER_ON_OPTIONS[2] = {STR_SETTINGS_PRESS, STR_SETTINGS_HOLD};
-ECHO_RESIDENT static const StringId USB_MODE_OPTIONS[USB_MODE_COUNT] = {STR_SETTINGS_STORAGE,
-                                                                        STR_SETTINGS_DAC};
-ECHO_RESIDENT static const StringId USB_MODE_MESSAGES[USB_MODE_COUNT] = {STR_SETTINGS_USB_DRIVES,
-                                                                         STR_SETTINGS_USB_SOUND};
+SETTINGS_TABLE static const StringId POWER_ON_OPTIONS[2] = {STR_SETTINGS_PRESS, STR_SETTINGS_HOLD};
+SETTINGS_TABLE static const StringId USB_MODE_OPTIONS[USB_MODE_COUNT] = {STR_SETTINGS_STORAGE,
+                                                                         STR_SETTINGS_DAC};
+SETTINGS_TABLE static const StringId USB_MODE_MESSAGES[USB_MODE_COUNT] = {STR_SETTINGS_USB_DRIVES,
+                                                                          STR_SETTINGS_USB_SOUND};
 
 static const Settings *settings_of(const void *context)
 {
@@ -175,7 +182,9 @@ static void choose_repeat(void *context, int index)
 
 int settings_sleep_current(const SettingsContext *context)
 {
-    return context->power->sleep_timer_active || context->power->sleep_pending ? context->sleep_option : 0;
+    return context->power->sleep_timer_active || context->power->sleep_pending
+               ? context->sleep_option
+               : 0;
 }
 
 #ifdef ECHO_LITE
@@ -401,9 +410,12 @@ static void choose_slot(void *context, int index)
 }
 
 #define OPTION_CHOICE(title, options, option)                                                      \
-    {title, options, NULL, (int)(sizeof options / sizeof options[0]), NULL, NULL, NULL, option + 1}
+    {                                                                                              \
+        title, options, NULL, (int)(sizeof options / sizeof options[0]), NULL, NULL, NULL,         \
+            option + 1                                                                             \
+    }
 
-ECHO_RESIDENT static const SettingChoice CHOICES[SETTINGS_CHOICE_COUNT] = {
+SETTINGS_TABLE static const SettingChoice CHOICES[SETTINGS_CHOICE_COUNT] = {
 #ifdef ECHO_LITE
     {0},
     {0},
@@ -625,8 +637,7 @@ static ScreenAction cycle_choice(void *context)
     if (choice->option_count <= 0 || (choice->slot == 0 && choice->current == NULL)) {
         return screen_action_none();
     }
-    int current = choice->slot != 0 ? current_slot(entry)
-                                    : choice->current(&screens->context);
+    int current = choice->slot != 0 ? current_slot(entry) : choice->current(&screens->context);
     if (current < 0 || current >= choice->option_count) {
         current = 0;
     }
@@ -730,7 +741,7 @@ typedef struct SettingsGroupRows {
     uint8_t count;
 } SettingsGroupRows;
 
-ECHO_RESIDENT static const SettingsLink LINKS[ROW_GROUP - ROW_BLUETOOTH] = {
+SETTINGS_TABLE static const SettingsLink LINKS[ROW_GROUP - ROW_BLUETOOTH] = {
     {STR_BT_TITLE, bluetooth_screen_open, bluetooth_screen_summary},
     {STR_SETTINGS_EQUALIZER, equalizer_screen_open, equalizer_screen_summary},
     {STR_SETTINGS_DATE_TIME, date_time_screen_open, date_time_screen_summary},
@@ -739,14 +750,28 @@ ECHO_RESIDENT static const SettingsLink LINKS[ROW_GROUP - ROW_BLUETOOTH] = {
 };
 
 #ifdef ECHO_LITE
-ECHO_RESIDENT static const uint8_t ROWS[] = {
-    CHOICE_GAIN,    CHOICE_OUTPUT,   CHOICE_FILTER,  CHOICE_BALANCE,
-    CHOICE_BLUETOOTH_LEVEL, ROW_EQUALIZER,
-    CHOICE_THEME,   CHOICE_ORIENTATION, CHOICE_BRIGHTNESS, CHOICE_TIMEOUT,
-    CHOICE_ANIMATIONS, CHOICE_LYRICS,
-    CHOICE_LANGUAGE, ROW_DATE_TIME,  CHOICE_AUTO_OFF, ROW_BLUETOOTH,
-    CHOICE_USB_MODE, CHOICE_USB_PROMPT, ROW_FOLDERS, ROW_RESCAN,
-    CHOICE_SWAP,    CHOICE_POWER_ON};
+SETTINGS_TABLE static const uint8_t ROWS[] = {CHOICE_GAIN,
+                                              CHOICE_OUTPUT,
+                                              CHOICE_FILTER,
+                                              CHOICE_BALANCE,
+                                              CHOICE_BLUETOOTH_LEVEL,
+                                              ROW_EQUALIZER,
+                                              CHOICE_THEME,
+                                              CHOICE_ORIENTATION,
+                                              CHOICE_BRIGHTNESS,
+                                              CHOICE_TIMEOUT,
+                                              CHOICE_ANIMATIONS,
+                                              CHOICE_LYRICS,
+                                              CHOICE_LANGUAGE,
+                                              ROW_DATE_TIME,
+                                              CHOICE_AUTO_OFF,
+                                              ROW_BLUETOOTH,
+                                              CHOICE_USB_MODE,
+                                              CHOICE_USB_PROMPT,
+                                              ROW_FOLDERS,
+                                              ROW_RESCAN,
+                                              CHOICE_SWAP,
+                                              CHOICE_POWER_ON};
 
 enum {
     SOUND_FIRST = 0,
@@ -757,21 +782,27 @@ enum {
     SYSTEM_ROWS = 10
 };
 #else
-ECHO_RESIDENT static const uint8_t ROWS[] = {
-    ROW_GROUP,          ROW_GROUP + 1,      ROW_GROUP + 2,
-    ROW_GROUP + 3,      ROW_GROUP + 4,      CHOICE_GAIN,
-    CHOICE_OUTPUT,      CHOICE_FILTER,      CHOICE_BALANCE,
-    CHOICE_BLUETOOTH_LEVEL, ROW_EQUALIZER,  CHOICE_THEME,
-    CHOICE_ACCENT,      CHOICE_HIGHLIGHT,   CHOICE_BRIGHTNESS,
-    CHOICE_TIMEOUT,     CHOICE_ORIENTATION, CHOICE_ANIMATIONS,
-    CHOICE_BATTERY,     CHOICE_STATUS_BAR,  CHOICE_CLOCK,
-    ROW_FOLDERS,        ROW_RESCAN,         CHOICE_START,
-    CHOICE_COVERS,      CHOICE_COVER_ORDER, CHOICE_ARTIST_VIEW,
-    CHOICE_FOLDER_VIEW, CHOICE_LYRICS,      CHOICE_HISTORY,
-    CHOICE_ROCKER,      CHOICE_SWAP,        CHOICE_MENU_KEY,
-    CHOICE_POWER_ON,    CHOICE_LANGUAGE,    ROW_DATE_TIME,
-    CHOICE_AUTO_OFF,    CHOICE_SLEEP,       ROW_BLUETOOTH,
-    CHOICE_USB_MODE,    CHOICE_USB_PROMPT};
+SETTINGS_TABLE static const uint8_t ROWS[] = {ROW_GROUP,          ROW_GROUP + 1,
+                                              ROW_GROUP + 2,      ROW_GROUP + 3,
+                                              ROW_GROUP + 4,      CHOICE_GAIN,
+                                              CHOICE_OUTPUT,      CHOICE_FILTER,
+                                              CHOICE_BALANCE,     CHOICE_BLUETOOTH_LEVEL,
+                                              ROW_EQUALIZER,      CHOICE_THEME,
+                                              CHOICE_ACCENT,      CHOICE_HIGHLIGHT,
+                                              CHOICE_BRIGHTNESS,  CHOICE_TIMEOUT,
+                                              CHOICE_ORIENTATION, CHOICE_ANIMATIONS,
+                                              CHOICE_BATTERY,     CHOICE_STATUS_BAR,
+                                              CHOICE_CLOCK,       ROW_FOLDERS,
+                                              ROW_RESCAN,         CHOICE_START,
+                                              CHOICE_COVERS,      CHOICE_COVER_ORDER,
+                                              CHOICE_ARTIST_VIEW, CHOICE_FOLDER_VIEW,
+                                              CHOICE_LYRICS,      CHOICE_HISTORY,
+                                              CHOICE_ROCKER,      CHOICE_SWAP,
+                                              CHOICE_MENU_KEY,    CHOICE_POWER_ON,
+                                              CHOICE_LANGUAGE,    ROW_DATE_TIME,
+                                              CHOICE_AUTO_OFF,    CHOICE_SLEEP,
+                                              ROW_BLUETOOTH,      CHOICE_USB_MODE,
+                                              CHOICE_USB_PROMPT};
 
 enum {
     SOUND_ROWS = 6,
@@ -787,12 +818,12 @@ enum {
 #endif
 
 #ifdef ECHO_LITE
-ECHO_RESIDENT static const SettingsGroupRows GROUPS[SETTINGS_GROUP_COUNT] = {
+SETTINGS_TABLE static const SettingsGroupRows GROUPS[SETTINGS_GROUP_COUNT] = {
     {STR_SETTINGS_SOUND, SOUND_FIRST, SOUND_ROWS},
     {STR_SETTINGS_DISPLAY, DISPLAY_FIRST, DISPLAY_ROWS},
     {STR_SETTINGS_SYSTEM, SYSTEM_FIRST, SYSTEM_ROWS}};
 #else
-ECHO_RESIDENT static const SettingsGroupRows GROUPS[SETTINGS_GROUP_COUNT] = {
+SETTINGS_TABLE static const SettingsGroupRows GROUPS[SETTINGS_GROUP_COUNT] = {
     {STR_SETTINGS_SOUND, SETTINGS_TOP_COUNT, SOUND_ROWS},
     {STR_SETTINGS_DISPLAY, DISPLAY_FIRST, DISPLAY_ROWS},
     {STR_SETTINGS_LIBRARY, LIBRARY_FIRST, LIBRARY_ROWS},
@@ -832,7 +863,9 @@ static bool choice_shown(const void *context)
 #endif
 
 #ifdef ECHO_LITE
-enum { CYCLE_OPTION_LIMIT = 6 };
+enum {
+    CYCLE_OPTION_LIMIT = 6
+};
 #endif
 
 static MenuItem row_item(SettingsScreens *screens, int row)
@@ -914,8 +947,7 @@ static ScreenAction open_category(void *context)
     screens->menu.config.item_count = rows->count;
     screens->menu.list.top = 0;
     list_view_select(&screens->menu.list, screens->selected[group], 0);
-    screens->menu.list.visible_rows =
-        theme_is_portrait(screens->theme) ? 7 : SETTINGS_LIST_ROWS;
+    screens->menu.list.visible_rows = theme_is_portrait(screens->theme) ? 7 : SETTINGS_LIST_ROWS;
     return screen_action_push(&screens->menu.screen);
 }
 
@@ -966,8 +998,7 @@ static const char *quick_sleep_value(const void *context)
         return settings_sleep_label(settings_sleep_current(&screens->context));
     }
     uint32_t seconds =
-        (power_policy_sleep_remaining_ms(screens->context.power, hal_clock_milliseconds()) +
-         999u) /
+        (power_policy_sleep_remaining_ms(screens->context.power, hal_clock_milliseconds()) + 999u) /
         1000u;
     int length = 0;
     if (seconds >= 3600u) {

@@ -106,6 +106,7 @@ ASSERT(SIZEOF(.data) == 8, "only the entry vector may be in .data: make initiali
 ASSERT(device_noinit_end <= 0x0304C000, ".data, .bss and .noinit must end below 0x0304C000")
 ASSERT(ADDR(.resident) == 0x0309A800, "the resident tables must start at 0x0309A800")
 ASSERT(ADDR(.np_faces) == 0x0308BA00, "the Now Playing faces must start at 0x0308BA00")
-ASSERT(NOW_PLAYING_FACES == 0x0308BA10, "the Now Playing faces entry must follow the 16-byte header")
+ASSERT(!DEFINED(NOW_PLAYING_FACES) ? 1 : NOW_PLAYING_FACES == 0x0308BA10,
+       "the Now Playing faces entry must follow the 16-byte header")
 ASSERT(ADDR(.startup) == 0x0308BA00, "the start-up code must share the faces window at 0x0308BA00")
 ASSERT(APP_STARTUP == 0x0308BA10, "the start-up entry must follow the 16-byte header")

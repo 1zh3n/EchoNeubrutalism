@@ -3,27 +3,27 @@
 #include <string.h>
 
 #include "app/app.h"
+#include "big_library.h"
 #include "browse_screen.h"
 #include "check.h"
 #include "core/format.h"
 #include "core/i18n.h"
 #include "default_theme.h"
 #include "fake_hal.h"
+#include "favorite_track_source.h"
+#include "favorites_store.h"
 #include "fixture_library.h"
 #include "gfx/canvas.h"
 #include "gfx/color.h"
 #include "hal/system.h"
 #include "library/pinyin.h"
 #include "library/sort_key.h"
-#include "big_library.h"
-#include "favorites_store.h"
 #include "lite_animation.h"
-#include "player.h"
 #include "playback/resume_state.h"
+#include "player.h"
 #include "screens/charge_screen.h"
-#include "favorite_track_source.h"
-#include "screens/track_list_screen.h"
 #include "screens/now_playing_screen.h"
+#include "screens/track_list_screen.h"
 #include "settings/settings.h"
 #include "settings_store.h"
 #include "ui/lite_badge.h"
@@ -305,8 +305,8 @@ static void every_lite_icon_draws(void)
         &LITE_ICON_CATEGORY_DISPLAY, &LITE_ICON_CATEGORY_LIBRARY,
         &LITE_ICON_CATEGORY_BUTTONS,
     };
-    const ColorIcon *colors[] = {&LITE_COLOR_ICON_ALL, &LITE_COLOR_ICON_LIST,
-                                 &LITE_COLOR_ICON_GEAR, &LITE_COLOR_ICON_FAVORITE};
+    const ColorIcon *colors[] = {&LITE_COLOR_ICON_ALL, &LITE_COLOR_ICON_LIST, &LITE_COLOR_ICON_GEAR,
+                                 &LITE_COLOR_ICON_FAVORITE};
     for (size_t index = 0; index < sizeof masks / sizeof masks[0]; index++) {
         canvas_clear(&canvas, COLOR_RGB(1, 2, 3));
         lite_icon_draw_scaled(&canvas, masks[index], (Rect){100, 40, 48, 48},
@@ -1021,8 +1021,7 @@ static void starting_the_second_favorite_uses_the_favorites_queue(void)
     two_song_favorites();
     screen->enter(screen->context, START_MS);
     TrackListScreen *favorites = screen->context;
-    screen->handle_key(favorites,
-                       (KeyEvent){.key = KEY_VOLUME_UP, .gesture = KEY_GESTURE_PRESS},
+    screen->handle_key(favorites, (KeyEvent){.key = KEY_VOLUME_UP, .gesture = KEY_GESTURE_PRESS},
                        START_MS + 10);
     ScreenAction action = screen->handle_key(
         favorites, (KeyEvent){.key = KEY_PLAY, .gesture = KEY_GESTURE_PRESS}, START_MS + 20);
@@ -1124,8 +1123,7 @@ static void long_play_removes_a_song_favorite(void)
     two_song_favorites();
     screen->enter(screen->context, START_MS);
     TrackListScreen *favorites = screen->context;
-    screen->handle_key(favorites,
-                       (KeyEvent){.key = KEY_PLAY, .gesture = KEY_GESTURE_LONG_PRESS},
+    screen->handle_key(favorites, (KeyEvent){.key = KEY_PLAY, .gesture = KEY_GESTURE_LONG_PRESS},
                        START_MS + 10);
     CHECK_EQUAL(1, favorites->count);
     CHECK(favorite_toast.visible);

@@ -349,8 +349,7 @@ RescanOutcome library_rescan_run(RescanProgress progress)
     uint32_t listing_size = 0;
     void *listing = memory != NULL ? hal_system_borrow_listing(&listing_size) : NULL;
     uint32_t pinyin_size = memory != NULL ? hal_system_pinyin_size() : 0;
-    if (pinyin_size == 0 || pinyin_size > size ||
-        !hal_system_pinyin_read(0, memory, pinyin_size)) {
+    if (pinyin_size == 0 || pinyin_size > size || !hal_system_pinyin_read(0, memory, pinyin_size)) {
         pinyin_size = 0;
     }
     ScanJob job = {

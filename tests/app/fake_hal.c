@@ -1341,8 +1341,7 @@ uint32_t hal_system_pinyin_size(void)
 
 bool hal_system_pinyin_read(uint32_t offset, void *target, uint32_t length)
 {
-    if (pinyin_blob == NULL || offset > pinyin_blob_size ||
-        length > pinyin_blob_size - offset) {
+    if (pinyin_blob == NULL || offset > pinyin_blob_size || length > pinyin_blob_size - offset) {
         return false;
     }
     memcpy(target, pinyin_blob + offset, length);
@@ -1603,6 +1602,7 @@ const void *hal_system_load_rescan_code(void)
     return &LIBRARY_SCAN_ENTRY;
 }
 
+#ifndef ECHO_LITE
 void fake_hal_set_np_faces(bool present)
 {
     fake.np_faces_missing = !present;
@@ -1612,6 +1612,7 @@ const void *hal_system_load_faces(void)
 {
     return fake.np_faces_missing ? NULL : &NOW_PLAYING_FACES;
 }
+#endif
 
 void fake_hal_set_startup(bool present)
 {

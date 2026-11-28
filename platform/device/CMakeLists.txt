@@ -255,11 +255,14 @@ endif()
 target_link_libraries(echo_device PRIVATE echo_app echo_device_logic echo_options echo_lto)
 list(TRANSFORM ECHO_OVERLAY_IMPORTS PREPEND "-Wl,--require-defined=" OUTPUT_VARIABLE
     ECHO_OVERLAY_IMPORT_OPTIONS)
+set(ECHO_DEVICE_REQUIRED_SYMBOLS -Wl,--require-defined=APP_STARTUP)
+if(NOT ECHO_LITE)
+    list(APPEND ECHO_DEVICE_REQUIRED_SYMBOLS -Wl,--require-defined=NOW_PLAYING_FACES)
+endif()
 target_link_options(echo_device PRIVATE
     -flto -flto-partition=one
     ${ECHO_OVERLAY_IMPORT_OPTIONS}
-    -Wl,--require-defined=NOW_PLAYING_FACES
-    -Wl,--require-defined=APP_STARTUP
+    ${ECHO_DEVICE_REQUIRED_SYMBOLS}
     -T${ECHO_DEVICE_LINKER_SCRIPT}
     -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/echo_device.map
 )

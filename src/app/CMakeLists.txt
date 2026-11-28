@@ -68,7 +68,12 @@ if(CMAKE_CROSSCOMPILING)
     target_compile_definitions(echo_app PRIVATE ECHO_RESIDENT_TABLES ECHO_STARTUP_SECTIONS
         ECHO_EQ_FILES_HIDDEN)
 endif()
+set(ECHO_NP_FACES_LIBRARY echo_np_faces)
+if(ECHO_LITE)
+    set(ECHO_NP_FACES_LIBRARY)
+    target_include_directories(echo_app PUBLIC ${PROJECT_SOURCE_DIR}/src/np_faces/include)
+endif()
 target_link_libraries(echo_app
-    PUBLIC echo_core echo_gfx echo_ui echo_fonts echo_library echo_playback echo_np_faces echo_settings echo_sound echo_hal
+    PUBLIC echo_core echo_gfx echo_ui echo_fonts echo_library echo_playback ${ECHO_NP_FACES_LIBRARY} echo_settings echo_sound echo_hal
     PRIVATE echo_options echo_compact echo_lto
 )

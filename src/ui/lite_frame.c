@@ -69,18 +69,15 @@ static void fill_round_rect(Canvas *canvas, Rect rect, int radius, Color color)
         canvas_fill_rect(canvas, rect, color);
         return;
     }
-    canvas_fill_rect(canvas, (Rect){rect.x + radius, rect.y, rect.width - 2 * radius,
-                                    rect.height},
+    canvas_fill_rect(canvas, (Rect){rect.x + radius, rect.y, rect.width - 2 * radius, rect.height},
                      color);
-    canvas_fill_rect(canvas, (Rect){rect.x, rect.y + radius, rect.width,
-                                    rect.height - 2 * radius},
+    canvas_fill_rect(canvas, (Rect){rect.x, rect.y + radius, rect.width, rect.height - 2 * radius},
                      color);
     for (int row = 0; row < radius; row++) {
         int inset = round_inset(radius, row);
         int width = rect.width - 2 * inset;
         canvas_fill_rect(canvas, (Rect){rect.x + inset, rect.y + row, width, 1}, color);
-        canvas_fill_rect(canvas,
-                         (Rect){rect.x + inset, rect.y + rect.height - 1 - row, width, 1},
+        canvas_fill_rect(canvas, (Rect){rect.x + inset, rect.y + rect.height - 1 - row, width, 1},
                          color);
     }
 }
@@ -88,14 +85,13 @@ static void fill_round_rect(Canvas *canvas, Rect rect, int radius, Color color)
 void lite_card_rounded(Canvas *canvas, const Theme *theme, Rect card, int shadow, int radius)
 {
     int border = lite_card_border_width(theme);
-    fill_round_rect(canvas,
-                    (Rect){card.x + shadow, card.y + shadow, card.width, card.height}, radius,
-                    lite_status_shadow());
+    fill_round_rect(canvas, (Rect){card.x + shadow, card.y + shadow, card.width, card.height},
+                    radius, lite_status_shadow());
     fill_round_rect(canvas, card, radius, lite_card_border_color(theme));
-    fill_round_rect(canvas,
-                    (Rect){card.x + border, card.y + border, card.width - 2 * border,
-                           card.height - 2 * border},
-                    radius > border ? radius - border : 1, theme->colors->header_background);
+    fill_round_rect(
+        canvas,
+        (Rect){card.x + border, card.y + border, card.width - 2 * border, card.height - 2 * border},
+        radius > border ? radius - border : 1, theme->colors->header_background);
 }
 
 void lite_status_block_draw(Canvas *canvas, Point origin, Color color)
@@ -114,8 +110,7 @@ void lite_status_mode_draw(Canvas *canvas, Point origin, Color color, char mode)
     for (int row = 0; row < 7; row++) {
         for (int column = 0; column < 5; column++) {
             if ((ONE[row] & (0x10 >> column)) != 0) {
-                canvas_fill_rect(canvas,
-                                 (Rect){origin.x + 3 + column, origin.y + 2 + row, 1, 1},
+                canvas_fill_rect(canvas, (Rect){origin.x + 3 + column, origin.y + 2 + row, 1, 1},
                                  COLOR_RGB(255, 255, 255));
             }
         }
@@ -123,20 +118,18 @@ void lite_status_mode_draw(Canvas *canvas, Point origin, Color color, char mode)
 }
 
 void lite_status_root_draw(Canvas *canvas, const Theme *theme, Point origin, Color all,
-                            Color favorites)
+                           Color favorites)
 {
     const int width = 28;
     const int height = 10;
     const int radius = 2;
     const int border = 2;
-    fill_round_rect(canvas,
-                    (Rect){origin.x + 2, origin.y + 2, width, height}, radius,
+    fill_round_rect(canvas, (Rect){origin.x + 2, origin.y + 2, width, height}, radius,
                     lite_status_shadow());
     fill_round_rect(canvas, (Rect){origin.x, origin.y, width, height}, radius,
                     lite_card_border_color(theme));
     canvas_fill_rect(canvas, (Rect){origin.x + border, origin.y + border, 12, 6}, all);
-    canvas_fill_rect(canvas, (Rect){origin.x + border + 12, origin.y + border, 12, 6},
-                     favorites);
+    canvas_fill_rect(canvas, (Rect){origin.x + border + 12, origin.y + border, 12, 6}, favorites);
 }
 
 void lite_status_root_three_draw(Canvas *canvas, const Theme *theme, Point origin, Color all,
@@ -146,16 +139,13 @@ void lite_status_root_three_draw(Canvas *canvas, const Theme *theme, Point origi
     const int height = 10;
     const int radius = 2;
     const int border = 2;
-    fill_round_rect(canvas,
-                    (Rect){origin.x + 2, origin.y + 2, width, height}, radius,
+    fill_round_rect(canvas, (Rect){origin.x + 2, origin.y + 2, width, height}, radius,
                     lite_status_shadow());
     fill_round_rect(canvas, (Rect){origin.x, origin.y, width, height}, radius,
                     lite_card_border_color(theme));
     canvas_fill_rect(canvas, (Rect){origin.x + border, origin.y + border, 8, 6}, all);
-    canvas_fill_rect(canvas, (Rect){origin.x + border + 8, origin.y + border, 8, 6},
-                     favorites);
-    canvas_fill_rect(canvas, (Rect){origin.x + border + 16, origin.y + border, 8, 6},
-                     private);
+    canvas_fill_rect(canvas, (Rect){origin.x + border + 8, origin.y + border, 8, 6}, favorites);
+    canvas_fill_rect(canvas, (Rect){origin.x + border + 16, origin.y + border, 8, 6}, private);
 }
 
 Rect lite_list_frame_no_title(Canvas *canvas, const Theme *theme)
@@ -184,8 +174,7 @@ Rect lite_list_frame(Canvas *canvas, const Theme *theme, const char *title)
         lite_card(canvas, theme, (Rect){8, 40, content.width - 16, 272}, 4);
         return (Rect){12, 44, content.width - 24, 264};
     }
-    label_draw(canvas, style,
-               (Label){.area = {16, 8, content.width - 55, 20}, .text = title});
+    label_draw(canvas, style, (Label){.area = {16, 8, content.width - 55, 20}, .text = title});
     canvas_fill_rect(canvas, (Rect){16, 25, content.width - 32, lite_card_border_width(theme)},
                      lite_card_border_color(theme));
     lite_card(canvas, theme, (Rect){8, 28, content.width - 16, 134}, 4);
