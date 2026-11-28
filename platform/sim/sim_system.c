@@ -7,7 +7,9 @@
 #include "np_faces/now_playing_face.h"
 #include "themes/builtin_themes.h"
 
+#ifndef ECHO_LITE
 extern const NowPlayingFaces NOW_PLAYING_FACES;
+#endif
 
 enum {
     BOOT_CLOCK_MHZ = 24,
@@ -205,10 +207,12 @@ void hal_system_watchdog_test(void)
 {
 }
 
+#ifndef ECHO_LITE
 const void *hal_system_load_faces(void)
 {
     return &NOW_PLAYING_FACES;
 }
+#endif
 
 const void *hal_system_load_startup(void)
 {

@@ -50,6 +50,7 @@ endif()
 if(ECHO_LITE)
     target_sources(echo_sim PRIVATE sim_lite_assets.c)
     target_compile_definitions(echo_sim PRIVATE
+        ECHO_LITE
         ECHO_LITE_ANIMATION_ASSET="${PROJECT_SOURCE_DIR}/assets/lite_animation.bin"
         ECHO_LITE_ICONS_ASSET="${PROJECT_SOURCE_DIR}/assets/lite_icons.bin"
     )

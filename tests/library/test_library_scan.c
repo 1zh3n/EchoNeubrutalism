@@ -153,8 +153,8 @@ static uint8_t *read_fixture(const char *name, uint32_t *size)
     return bytes;
 }
 
-static ScanResult scan_folder(const char *folder, Output *output, Progress *progress,
-                              ScanStats *stats)
+static ScanResult scan_folder_from(const char *folder, const char *root, Output *output,
+                                   Progress *progress, ScanStats *stats)
 {
     static uint8_t memory[MEMORY_SIZE];
     static HostFiles files;
@@ -162,6 +162,7 @@ static ScanResult scan_folder(const char *folder, Output *output, Progress *prog
     output->length = 0;
     ScanJob job = {
         .files = {open_dir, next_entry, close_dir, open_file, close_file, &files},
+        .root = root,
         .memory = memory,
         .size = sizeof memory,
         .pinyin = host_pinyin,
@@ -171,6 +172,12 @@ static ScanResult scan_folder(const char *folder, Output *output, Progress *prog
         .progress = {report, progress},
     };
     return library_scan(&job, stats);
+}
+
+static ScanResult scan_folder(const char *folder, Output *output, Progress *progress,
+                              ScanStats *stats)
+{
+    return scan_folder_from(folder, NULL, output, progress, stats);
 }
 
 static void scanning_the_tag_fixtures_matches_the_pc_indexer(void)
@@ -363,6 +370,16 @@ static void a_missing_music_root_says_so(void)
     ScanStats stats;
     CHECK_EQUAL(SCAN_NO_MUSIC_ROOT,
                 scan_folder(ECHO_FIXTURE_DIR "/no such folder", &output, &progress, &stats));
+}
+
+static void a_scan_root_limits_the_tree(void)
+{
+    static Output output;
+    Progress progress = {.calls = 0};
+    ScanStats stats;
+    CHECK_EQUAL(SCAN_OK, scan_folder_from(ECHO_FIXTURE_DIR "/scan_music", "/Artist A/", &output,
+                                          &progress, &stats));
+    CHECK_EQUAL(2u, stats.tracks);
 }
 
 enum {
@@ -658,6 +675,7 @@ int main(void)
         TEST_CASE(left_out_folders_match_the_pc_indexer),
         TEST_CASE(a_folder_that_cannot_be_opened_leaves_the_next_ones_scanned),
         TEST_CASE(a_missing_music_root_says_so),
+        TEST_CASE(a_scan_root_limits_the_tree),
         TEST_CASE(internal_storage_scans_as_one_more_root_folder_like_the_pc_indexer),
         TEST_CASE(a_separate_listing_leaves_the_memory_to_the_builder),
         TEST_CASE(a_corrupt_pinyin_asset_falls_back),
